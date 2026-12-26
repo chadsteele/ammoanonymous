@@ -7,8 +7,8 @@
   const stats = [
     { value: 71, label: 'FOUNDED BY VETERANS' },
     { value: 127, label: 'CERTIFIED PEER MENTORS' },
-    { value: 2932, label: 'GUNS DESTROYED' },
-    { value: 23, label: 'LOCAL SUPPORT NETWORKS' }
+    { value: 932, label: 'GUNS DESTROYED' },
+    { value: 283, label: 'LOCAL SUPPORT NETWORKS' }
   ];
   let progress = $state(0);
 
