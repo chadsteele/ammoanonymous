@@ -12,7 +12,7 @@
   import Legal from './components/Legal.svelte';
 
   const titles = {
-    '/': 'Choose clarity',
+    '/': 'Courage doesn\'t Carry',
     '/mantra': 'Our mantra',
     '/12-steps': 'The 12-step program',
     '/impact': 'Impact',
