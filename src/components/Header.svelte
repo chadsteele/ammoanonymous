@@ -20,8 +20,7 @@
       <div class="nav-actions">
         <button class="nav-donate" type="button" onclick={() => showNotice("Donations are not being accepted for this educational organization.")}>Donate</button>
         <a class="nav-join" href="/advocacy" onclick={navigate}>Join</a>
-        <button type="button" onclick={() => showNotice("Accounts and sign-in are not available for this educational organization.")}>Sign In</button>
-      </div>
+          </div>
     </div>
   </div>
 </header>

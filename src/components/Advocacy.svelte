@@ -21,8 +21,7 @@
         <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
         <button type="submit" class="button">Sign up for updates <span class="arrow" aria-hidden="true">→</span></button>
       </form>
-      <p class="form-note">Your submission is collected by Netlify and forwarded to zippyskippy+ammoanonymous@gmail.com.</p>
-    </div>
+         </div>
   </div>
 </section>
 

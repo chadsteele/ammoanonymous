@@ -28,9 +28,32 @@
           </div>
           <button class="button" type="submit">Send chapter interest <span class="arrow" aria-hidden="true">→</span></button>
         </form>
-        <p class="locator-note">Your submission is collected by Netlify and forwarded to zippyskippy+ammoanonymous@gmail.com.</p>
       </div>
     </div>
+    <section class="chapter-start" aria-labelledby="chapter-start-title">
+      <div>
+        <p class="eyebrow">Build community</p>
+        <h3 id="chapter-start-title">Start a chapter</h3>
+        <p>Interested in bringing peer support to your community? Send a request to start a local chapter.</p>
+        <p>Submitting this form expresses interest; it does not automatically create or publish a chapter.</p>
+      </div>
+      <div class="locator">
+        <form name="chapter-start" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="chapter-start">
+          <p hidden><label>Leave this field empty <input name="bot-field"></label></p>
+          <div class="field-row">
+            <div><label for="chapter-name">Name</label><input id="chapter-name" name="name" autocomplete="name" required></div>
+            <div><label for="chapter-email">Email address</label><input id="chapter-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field-row">
+            <div><label for="chapter-city">City</label><input id="chapter-city" name="city" autocomplete="address-level2" required></div>
+            <div><label for="chapter-state">State</label><input id="chapter-state" name="state" autocomplete="address-level1" required></div>
+          </div>
+          <button class="button" type="submit">Request a chapter <span class="arrow" aria-hidden="true">→</span></button>
+        </form>
+       
+      </div>
+    </section>
   </div>
 </section>
 
@@ -51,11 +74,18 @@
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 23px; }
   .locator .button { width: 100%; margin-top: 14px; }
   .locator .locator-note { margin: 15px 0 0; color: #c4d0d0; font-size: 12px; }
+  .chapter-start { display: grid; grid-template-columns: 1fr 1fr; gap: 11%; align-items: start; margin-top: 70px; padding-top: 70px; border-top: 1px solid rgba(255,255,255,.16); }
+  .chapter-start h3 { margin-bottom: 16px; font-size: 32px; }
+  .chapter-start > div > p:not(.eyebrow) { color: #becacc; font-size: 14px; line-height: 1.7; }
+  .chapter-start .field-row:first-of-type { margin-top: 0; }
+  .locator .chapter-note { margin: 15px 0 0; color: #c4d0d0; font-size: 12px; }
   @media (max-width: 1050px) {
-    .help-grid { gap: 5%; }
+    .help-grid, .chapter-start { gap: 5%; }
   }
   @media (max-width: 600px) {
-    .help-grid { grid-template-columns: 1fr; gap: 38px; }
+    .help-grid, .chapter-start { grid-template-columns: 1fr; gap: 38px; }
     .locator { padding: 25px; }
+    .chapter-start { margin-top: 50px; padding-top: 50px; }
+    .chapter-start .field-row { grid-template-columns: 1fr; }
   }
 </style>

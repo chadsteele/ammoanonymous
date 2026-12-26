@@ -17,7 +17,7 @@ The site is not affiliated with the NRA or Alcoholics Anonymous. It is a peer-su
 - Educational resources on family safety, mental health, and lead exposure.
 - A proposed peer-support framework and links to crisis resources.
 - A proposed 12-step program for reflection and safer choices.
-- A chapter locator preview and an interest signup form.
+- A chapter locator preview, a chapter-start request form, and an interest signup form.
 - Responsive layouts and clean, shareable URLs.
 
 ## Getting started
@@ -36,25 +36,11 @@ npm run build
 npm run preview
 ```
 
-## Gunsight component
 
-Wrap an image or a div in `Gunsight` to add a circular view, black surround, and crosshairs:
-
-```svelte
-<script>
-  import Gunsight from './components/Gunsight.svelte';
-</script>
-
-<Gunsight>
-  <img src="/example.jpg" alt="A landscape" style="display: block; width: 100%; height: auto;">
-</Gunsight>
-```
-
-The wrapper takes the width available to it and its height from its content. The content slowly zooms in and out behind the fixed crosshairs; the animation is disabled when reduced motion is preferred. The overlay is decorative and does not intercept pointer events or hide the content from assistive technology.
 
 ## Deployment
 
-Netlify runs the build, publishes `dist`, and rewrites paths to the single-page app. Both interest forms use Netlify Forms, with form detection enabled and a site-wide email notification forwarding submissions to `zippyskippy+ammoanonymous@gmail.com`. Netlify scans each deploy for forms, so deploy after adding or changing form declarations. Chapter listings are not available yet; the chapter-interest form only collects state and ZIP code to express interest.
+Netlify runs the build, publishes `dist`, and rewrites paths to the single-page app. The interest, chapter-interest, and chapter-start forms use Netlify Forms, with form detection enabled and a site-wide email notification forwarding submissions to email. Netlify scans each deploy for forms, so deploy after adding or changing form declarations. Chapter listings are not available yet; the chapter-interest form only collects state and ZIP code to express interest. The chapter-start form collects contact and location details as a request; it does not create a listing.
 
 ## Roadmap
 
