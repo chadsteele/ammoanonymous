@@ -1,7 +1,33 @@
 <script>
+  import { onMount } from 'svelte';
   import Gunsight from './Gunsight.svelte';
 
   let { hidden = false, navigate } = $props();
+
+  const stats = [
+    { value: 71, label: 'FOUNDED BY VETERANS' },
+    { value: 127, label: 'CERTIFIED PEER MENTORS' },
+    { value: 2932, label: 'GUNS DESTROYED' },
+    { value: 23, label: 'LOCAL SUPPORT NETWORKS' }
+  ];
+  let progress = $state(0);
+
+  onMount(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      progress = 1;
+      return;
+    }
+
+    const start = performance.now();
+    let frame;
+    function countUp(now) {
+      const elapsed = Math.min((now - start) / 1800, 1);
+      progress = 1 - (1 - elapsed) ** 3;
+      if (elapsed < 1) frame = requestAnimationFrame(countUp);
+    }
+    frame = requestAnimationFrame(countUp);
+    return () => cancelAnimationFrame(frame);
+  });
 </script>
 
 <section class="hero" data-page="home" {hidden} aria-labelledby="hero-title">
@@ -24,12 +50,15 @@
   <div class="hero-bottom">
     <div class="container">
       <div class="stats">
-        <div class="stat"><strong>1871</strong><span>FOUNDED BY VETERANS</span></div>
-        <div class="stat"><strong>125,000+</strong><span>CERTIFIED PEER MENTORS</span></div>
-        <div class="stat"><strong>1 Million+</strong><span>MINDFULNESS HOURS LOGGED</span></div>
-        <div class="stat"><strong>50 States</strong><span>LOCAL SUPPORT NETWORKS</span></div>
+        {#each stats as stat}
+          <div class="stat">
+            <strong aria-hidden="true">{Math.floor(stat.value * progress).toLocaleString('en-US')}</strong>
+            <span class="sr-only">{stat.value.toLocaleString('en-US')}</span>
+            <span class="stat-label">{stat.label}</span>
+          </div>
+        {/each}
       </div>
-      <p class="stat-note">Illustrative figures only—not actual organizational statistics.</p>
+
     </div>
   </div>
 </section>
@@ -55,7 +84,8 @@
   .stat:first-child { padding-left: 0; }
   .stat:last-child { border-right: 0; }
   .stat strong { display: block; margin-bottom: 7px; font-family: var(--display); font-size: 29px; line-height: 1; }
-  .stat span { color: var(--gold-light); font-size: 9px; font-weight: 800; letter-spacing: .12em; line-height: 1.4; }
+  .stat-label { color: var(--gold-light); font-size: 9px; font-weight: 800; letter-spacing: .12em; line-height: 1.4; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .stat-note { margin: 0; padding-bottom: 13px; color: #aebabb; font-size: 10px; }
   @media (max-width: 800px) {
     .hero-content { grid-template-columns: 1fr; gap: 36px; }

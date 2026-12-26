@@ -2,6 +2,8 @@
   <img src="./docs/logo.svg" alt="Ammo Anonymous logo: a flower emerging from a firearm" width="320">
 </p>
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/ef6fd515-642e-41ff-a6dc-12e9eed74e6f/deploy-status)](https://app.netlify.com/projects/ammoanonymous/deploys)
+
 # AmmoAnonymous.org
 
 **Courage doesn't Carry**
@@ -14,6 +16,7 @@ The site is not affiliated with the NRA or Alcoholics Anonymous. It is a peer-su
 
 - Educational resources on family safety, mental health, and lead exposure.
 - A proposed peer-support framework and links to crisis resources.
+- A proposed 12-step program for reflection and safer choices.
 - A chapter locator preview and an interest signup form.
 - Responsive layouts and clean, shareable URLs.
 

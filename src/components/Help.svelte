@@ -20,7 +20,6 @@
           <div class="help-point"><span class="point-icon" aria-hidden="true">2</span><div><strong>Find support</strong><p>Talk to a trusted person or a qualified mental health professional.</p></div></div>
           <div class="help-point"><span class="point-icon" aria-hidden="true">3</span><div><strong>Move forward together</strong><p>Build practical habits around de-escalation, well-being, and safety.</p></div></div>
         </div>
-        <div class="crisis"><strong>Need immediate help?</strong> This is a peer-support organization, not emergency care. In the U.S., call or text <a href="tel:988">988</a> or visit <a href="https://988lifeline.org/">988lifeline.org</a> for confidential crisis support. If there is immediate danger, call 911 or your local emergency services.</div>
       </div>
       <div class="locator">
         <p class="eyebrow">Find connection</p>
@@ -56,9 +55,6 @@
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 23px; }
   .locator .button { width: 100%; margin-top: 14px; }
   .locator .locator-note { margin: 15px 0 0; color: #c4d0d0; font-size: 12px; }
-  .crisis { margin-top: 30px; padding: 17px 20px; border-left: 3px solid var(--warning); background: rgba(255,255,255,.06); color: #d6dfde; font-size: 12px; line-height: 1.7; }
-  .crisis strong { color: white; }
-  .crisis a { color: white; text-underline-offset: 3px; }
   @media (max-width: 1050px) {
     .help-grid { gap: 5%; }
   }
