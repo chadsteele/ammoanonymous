@@ -33,6 +33,22 @@ npm run build
 npm run preview
 ```
 
+## Gunsight component
+
+Wrap an image or a div in `Gunsight` to add a circular view, black surround, and crosshairs:
+
+```svelte
+<script>
+  import Gunsight from './components/Gunsight.svelte';
+</script>
+
+<Gunsight>
+  <img src="/example.jpg" alt="A landscape" style="display: block; width: 100%; height: auto;">
+</Gunsight>
+```
+
+The wrapper takes the width available to it and its height from its content. The content slowly zooms in and out behind the fixed crosshairs; the animation is disabled when reduced motion is preferred. The overlay is decorative and does not intercept pointer events or hide the content from assistive technology.
+
 ## Deployment
 
 Netlify runs the build, publishes `dist`, and rewrites paths to the single-page app. Enable Netlify Forms in the site's settings to receive interest-form submissions. The chapter locator is a demonstration; it does not search for or collect locations.
