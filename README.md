@@ -1,11 +1,61 @@
-# Ammo Anonymous
+<p align="center">
+  <img src="./docs/logo.svg" alt="Ammo Anonymous logo: a flower emerging from a firearm" width="320">
+</p>
 
-A Svelte 5 and Vite single-page site.
+# AmmoAnonymous.org
 
-## Development
+**Courage doesn't Carry**
 
-Use Node.js 24 (see `.nvmrc`). Install dependencies with `npm install`, start the development server with `npm run dev`, and create a production build with `npm run build`. Use `npm run preview` to preview the build.
+Ammo Anonymous is an independent educational and advocacy concept encouraging clarity, de-escalation, responsible choices, and support for families. This open-source site is built with Svelte 5 and Vite.
 
-## Netlify
+The site is not affiliated with the NRA or Alcoholics Anonymous. It is a peer-support concept, not emergency care. In the U.S., call or text [988](https://988lifeline.org/) for crisis support, or call 911 if there is immediate danger.
 
-Netlify builds the site into `dist` and rewrites routes to the SPA. Enable Netlify Forms in the site's settings for the interest form to work. The chapter locator is a demonstration and does not search for or collect locations.
+## What's here
+
+- Educational resources on family safety, mental health, and lead exposure.
+- A proposed peer-support framework and links to crisis resources.
+- A chapter locator preview and an interest signup form.
+- Responsive layouts and clean, shareable URLs.
+
+## Getting started
+
+Use Node.js 24 (see `.nvmrc`), then run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite. To build and preview the production site:
+
+```sh
+npm run build
+npm run preview
+```
+
+## Deployment
+
+Netlify runs the build, publishes `dist`, and rewrites paths to the single-page app. Enable Netlify Forms in the site's settings to receive interest-form submissions. The chapter locator is a demonstration; it does not search for or collect locations.
+
+## Roadmap
+
+Ideas for future work:
+
+- Enable people to create, promote, and find chapters.
+- Create and share commitments.
+- Create interventions for friends and family.
+- Raise funds to destroy guns.
+- Create a detailed curriculum for the 12 steps.
+- Explore other ideas from the community.
+
+These are ideas, not features currently available on the site.
+
+## Contributing
+
+Contributions and discussion are welcome. [Open an issue](https://github.com/chadsteele/ammoanonymous/issues) to report a problem or propose an idea, or submit a pull request. For larger changes, please discuss the approach in an issue first.
+
+Before submitting a pull request, run `npm run build` and describe what you changed and how you checked it.
+
+## License
+
+This project is available under the [MIT License](./LICENSE).
