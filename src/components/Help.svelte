@@ -1,5 +1,5 @@
 <script>
-  let { hidden = false } = $props();
+  let { hidden = false, submitForm } = $props();
 </script>
 
 <section class="section help" data-page="get-help" {hidden} aria-labelledby="help-title">
@@ -19,7 +19,7 @@
         <p class="eyebrow">Find connection</p>
         <h3>Find a local chapter</h3>
         <p>Chapter listings are not available yet. Share your location to express interest in local peer support.</p>
-        <form id="locator-form" name="chapter-interest" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+        <form id="locator-form" name="chapter-interest" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" onsubmit={submitForm}>
           <input type="hidden" name="form-name" value="chapter-interest">
           <input type="hidden" name="subject" data-remove-prefix value="Ammo Anonymous: New local chapter interest">
           <p hidden><label>Leave this field empty <input name="bot-field"></label></p>
@@ -39,7 +39,7 @@
         <p>Submitting this form expresses interest; it does not automatically create or publish a chapter.</p>
       </div>
       <div class="locator">
-        <form name="chapter-start" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+        <form name="chapter-start" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" onsubmit={submitForm}>
           <input type="hidden" name="form-name" value="chapter-start">
           <input type="hidden" name="subject" data-remove-prefix value="Ammo Anonymous: New chapter start request">
           <p hidden><label>Leave this field empty <input name="bot-field"></label></p>

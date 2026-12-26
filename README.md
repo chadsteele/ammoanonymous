@@ -44,6 +44,8 @@ Netlify runs the build, publishes `dist`, and rewrites paths to the single-page 
 
 Each form sets a branded, form-specific subject for notification emails. The sender and message layout remain Netlify's, and the message contains the submitted form fields. Subject values are duplicated in `index.html` for Netlify's build-time form detection and in the matching Svelte component for submissions; keep both in sync. Subjects set in the forms override subjects configured in Netlify's notification settings.
 
+Forms submitted with JavaScript show a confirmation after Netlify accepts the submission, or an error with the entered values retained if the request fails. Form handling requires a deployed Netlify site; the local Vite server does not process submissions.
+
 ## Roadmap
 
 Ideas for future work:

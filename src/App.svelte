@@ -27,6 +27,12 @@
   let notice = $state('');
   let main;
   let known = $derived(Object.hasOwn(titles, path));
+  const submittingForms = new WeakSet();
+  const formConfirmations = {
+    'interest': 'Thank you for signing up for updates.',
+    'chapter-interest': 'Thank you for sharing your interest in local peer support.',
+    'chapter-start': 'Thank you for your request to start a chapter.'
+  };
 
   $effect(() => {
     document.documentElement.classList.toggle('route-home', path === '/');
@@ -48,6 +54,35 @@
   function showNotice(message) {
     notice = message;
     closeMenu();
+  }
+
+  async function submitForm(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (submittingForms.has(form)) return;
+
+    submittingForms.add(form);
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      if (!response.ok) throw new Error(`Form submission failed with status ${response.status}`);
+      form.reset();
+      showNotice(formConfirmations[form.getAttribute('name')]);
+    } catch (error) {
+      console.error('Form submission failed:', error);
+      showNotice('Your submission could not be sent. Please try again.');
+    } finally {
+      submittingForms.delete(form);
+      button.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
   }
 
   async function updateRoute() {
@@ -94,16 +129,18 @@
   <Hero hidden={!isPageVisible('home')} {navigate} />
   <Mantra hidden={!isPageVisible('mantra')} />
   <Impact hidden={!isPageVisible('impact')} />
-  <Help hidden={!isPageVisible('get-help')} />
+  <Help hidden={!isPageVisible('get-help')} {submitForm} />
   <TwelveSteps hidden={!isPageVisible('12-steps') && !isPageVisible('get-help')} />
   <Science hidden={!isPageVisible('science')} />
-  <Advocacy hidden={!isPageVisible('advocacy')} />
+  <Advocacy hidden={!isPageVisible('advocacy')} {submitForm} />
   <Legal hidden={!isPageVisible('legal')} />
 </main>
 
 <Footer {navigate} />
   <a class="button floating-help" href="/get-help" onclick={navigate}>Get help <span class="arrow" aria-hidden="true">→</span></a>
-  <div class="notice" role="status" hidden={!notice}><span>{notice}</span><button type="button" aria-label="Dismiss message" onclick={() => notice = ""}>×</button></div>
+  <div role="status" aria-live="polite" aria-atomic="true">
+    {#if notice}<div class="notice"><span>{notice}</span><button type="button" aria-label="Dismiss message" onclick={() => notice = ""}>×</button></div>{/if}
+  </div>
 
 <style>
   .floating-help:focus-visible { outline-color: var(--gold-light); }
@@ -113,7 +150,7 @@
   .route-intro { padding: 20px 0; background: #e9edeb; }
   .route-intro a { color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
   .route-intro a:hover { color: var(--gold-dark); }
-  .notice { position: fixed; z-index: 50; left: 50%; bottom: 25px; width: min(440px, calc(100% - 32px)); transform: translateX(-50%); padding: 18px 48px 18px 20px; border-left: 3px solid var(--gold-dark); background: white; box-shadow: 0 5px 30px rgba(0,0,0,.25); color: var(--ink); font-size: 13px; line-height: 1.5; }
+  .notice { position: fixed; z-index: 50; left: 50%; bottom: 90px; width: min(440px, calc(100% - 32px)); transform: translateX(-50%); padding: 18px 48px 18px 20px; border-left: 3px solid var(--gold-dark); background: white; box-shadow: 0 5px 30px rgba(0,0,0,.25); color: var(--ink); font-size: 13px; line-height: 1.5; }
   .notice button { position: absolute; right: 12px; top: 10px; border: 0; background: none; color: var(--ink); font-size: 23px; }
   @media (max-width: 600px) {
     .floating-help { right: 14px; bottom: 14px; min-height: 45px; }

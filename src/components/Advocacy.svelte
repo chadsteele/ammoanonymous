@@ -1,5 +1,5 @@
 <script>
-  let { hidden = false } = $props();
+  let { hidden = false, submitForm } = $props();
 </script>
 
 <section class="section advocacy" data-page="advocacy" {hidden} aria-labelledby="advocacy-title">
@@ -14,7 +14,7 @@
       <p class="eyebrow">Stay in the conversation</p>
       <h3>Join the circle.</h3>
       <p>Interested in updates about this organization? Add your email to express interest.</p>
-      <form name="interest" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+      <form name="interest" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" onsubmit={submitForm}>
         <input type="hidden" name="form-name" value="interest">
         <input type="hidden" name="subject" data-remove-prefix value="Ammo Anonymous: New updates signup">
         <p hidden><label>Leave this field empty <input name="bot-field"></label></p>
