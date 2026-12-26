@@ -12,8 +12,8 @@
 </div>
 
 <style>
-  .gunsight { position: relative; overflow: hidden; }
-  .content { animation: zoom 10s ease-in-out infinite alternate; }
+  .gunsight { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; border: 3px solid #000; border-radius: 50%; }
+  .content { height: 100%; animation: zoom 10s ease-in-out infinite alternate; }
   .sight { position: absolute; top: 50%; left: 50%; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 9999px #000; transform: translate(-50%, -50%); pointer-events: none; }
   .sight::before, .sight::after { content: ""; position: absolute; background: #000; }
   .sight::before { top: 50%; left: 0; width: 100%; height: 1px; transform: translateY(-50%); }

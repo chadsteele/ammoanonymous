@@ -70,7 +70,7 @@
   .hero::after { content: ""; position: absolute; right: -12%; top: -48%; width: 67%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.06); border-radius: 50%; box-shadow: 0 0 0 80px rgba(255,255,255,.018), 0 0 0 160px rgba(255,255,255,.015), 0 0 0 240px rgba(255,255,255,.012); pointer-events: none; }
   .hero .container { max-width: 1036px; }
   .hero-content { position: relative; z-index: 1; min-height: 555px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 40px; padding-block: 82px 95px; }
-  .hero-image { display: block; width: 100%; height: auto; }
+  .hero-image { display: block; width: 100%; height: 100%; object-fit: cover; }
   .hero .eyebrow { color: var(--gold-light); display: flex; align-items: center; gap: 10px; text-transform: none; font-size:large }
   .hero .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--gold-light); }
   h1 { max-width: 760px; margin-bottom: 20px; font-size: clamp(46px, 5.2vw, 72px); font-weight: 900; line-height: .99; letter-spacing: -.025em; text-transform: none; }
