@@ -18,7 +18,7 @@
         <a href="/advocacy" onclick={navigate} aria-current={path === "/advocacy" ? "page" : undefined}>Advocacy</a>
       </nav>
       <div class="nav-actions">
-        <button class="nav-donate" type="button" onclick={() => showNotice("Donations are not being accepted for this educational organization.")}>Donate</button>
+        <a class="nav-donate" type="button" href="/advocacy" onclick={navigate}>Donate</a>
         <a class="nav-join" href="/advocacy" onclick={navigate}>Join</a>
           </div>
     </div>
