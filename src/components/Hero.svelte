@@ -1,26 +1,25 @@
 <script>
+  import { onMount } from 'svelte';
   import DataRow from './DataRow.svelte';
   import Gunsight from './Gunsight.svelte';
 
   let { hidden = false, navigate } = $props();
 
+  let now = $state(Date.now());
+  let year = $derived(new Date(now).getFullYear());
+  let ratio = $derived((now - new Date(year, 0, 1).getTime()) /
+    (new Date(year + 1, 0, 1).getTime() - new Date(year, 0, 1).getTime()));
+  let stats = $derived([
+    { value: Math.round(45000 * ratio), label: 'Gun Deaths' },
+    { value: Math.round(30000 * ratio), label: 'Suicides' },
+    { value: Math.round(15000 * ratio), label: 'Homicides' },
+    { value: Math.round(600 * ratio), label: 'Mass Shootings' }
+  ]);
 
-  const now = new Date();
-  const year = now.getFullYear();
-  const startOfYear = new Date(year, 0, 1);
-  const dayOfYear = Math.floor((now - startOfYear) / 86400000) + 1;
-  const daysInYear = new Date(year, 1, 29).getMonth() === 1
-    ? 366
-    : 365;
-  const ratio = dayOfYear / daysInYear;
-
-  const stats = [
-    { value: Math.round(45000*ratio), label: `Gun Deaths` },
-    { value: Math.round(30000*ratio), label: `Suicides` },
-    { value: Math.round(15000*ratio), label: `Homicides` },
-    { value: Math.round(600*ratio), label: `Mass Shootings` }
-  ];
-
+  onMount(() => {
+    const timer = setInterval(() => { now = Date.now(); }, 600_000);
+    return () => clearInterval(timer);
+  });
 </script>
 
 <section class="hero" data-page="home" {hidden} aria-labelledby="hero-title">
