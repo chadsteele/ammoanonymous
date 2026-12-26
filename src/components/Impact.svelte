@@ -17,3 +17,7 @@
     <p class="resource-line">Find support: <a class="text-link" href="https://www.thehotline.org/">National Domestic Violence Hotline</a> · <a class="text-link" href="https://mchb.hrsa.gov/national-maternal-mental-health-hotline">Maternal Mental Health Hotline</a> · <a class="text-link" href="https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Handguns-in-the-Home.aspx">American Academy of Pediatrics</a></p>
   </div>
 </section>
+
+<style>
+  .impact { background: var(--paper); }
+</style>

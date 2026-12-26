@@ -6,9 +6,9 @@
 
 **Courage doesn't Carry**
 
-Ammo Anonymous is an independent educational and advocacy concept encouraging clarity, de-escalation, responsible choices, and support for families. This open-source site is built with Svelte 5 and Vite.
+Ammo Anonymous is an independent educational and advocacy group encouraging clarity, de-escalation, responsible choices, and support for families. This open-source site is built with Svelte 5 and Vite.
 
-The site is not affiliated with the NRA or Alcoholics Anonymous. It is a peer-support concept, not emergency care. In the U.S., call or text [988](https://988lifeline.org/) for crisis support, or call 911 if there is immediate danger.
+The site is not affiliated with the NRA or Alcoholics Anonymous. It is a peer-support organization, not emergency care. In the U.S., call or text [988](https://988lifeline.org/) for crisis support, or call 911 if there is immediate danger.
 
 ## What's here
 

@@ -13,7 +13,7 @@
     <div class="signup">
       <p class="eyebrow">Stay in the conversation</p>
       <h3>Join the circle.</h3>
-      <p>Interested in updates about this concept? Add your email to express interest.</p>
+      <p>Interested in updates about this organization? Add your email to express interest.</p>
       <form name="interest" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="interest">
         <p hidden><label>Leave this field empty <input name="bot-field"></label></p>
@@ -25,3 +25,23 @@
     </div>
   </div>
 </section>
+
+<style>
+  .advocacy { background: var(--paper); }
+  .advocacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; }
+  .advocacy-list { display: grid; gap: 15px; margin: 30px 0 0; padding: 0; list-style: none; }
+  .advocacy-list li { padding-bottom: 15px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+  .advocacy-list li::before { content: "+"; margin-right: 12px; color: var(--gold-dark); font-size: 18px; }
+  .signup { align-self: center; padding: 38px; background: var(--cream); }
+  .signup h3 { margin-bottom: 12px; font-size: 27px; }
+  .signup p { color: #687479; font-size: 13px; line-height: 1.7; }
+  .signup .button { width: 100%; margin-top: 12px; }
+  .signup .form-note { margin: 13px 0 0; font-size: 11px; }
+  @media (max-width: 1050px) {
+    .advocacy-grid { gap: 5%; }
+  }
+  @media (max-width: 600px) {
+    .advocacy-grid { grid-template-columns: 1fr; gap: 38px; }
+    .signup { padding: 25px; }
+  }
+</style>

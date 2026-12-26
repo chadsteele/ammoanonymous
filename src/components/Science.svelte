@@ -17,3 +17,12 @@
     <p class="resource-line">Learn more: <a class="text-link" href="https://www.cdc.gov/niosh/lead/prevention/index.html">CDC: preventing lead exposure</a> · <a class="text-link" href="https://www.nimh.nih.gov/health/topics/anxiety-disorders">NIMH: anxiety disorders</a></p>
   </div>
 </section>
+
+<style>
+  .science { background: #e9edeb; }
+  .science .card { background: rgba(255,255,255,.65); border-color: #d2dad6; }
+  .science .card-number { margin-bottom: 30px; }
+  @media (max-width: 600px) {
+    .science .card-number { margin-bottom: 22px; }
+  }
+</style>
