@@ -1,7 +1,15 @@
 <script>
+  import DataRow from './DataRow.svelte';
   let { hidden = false } = $props();
-</script>
 
+    const stats = [
+    { value: 71, label: 'FOUNDED BY VETERANS' },
+    { value: 127, label: 'CERTIFIED PEER MENTORS' },
+    { value: 932, label: 'GUNS DESTROYED' },
+    { value: 23, label: 'LOCAL SUPPORT NETWORKS' }
+  ];
+</script>
+<div>
 <section class="section mantra" data-page="mantra" {hidden} aria-labelledby="mantra-title">
   <div class="container">
     <p class="eyebrow">A commitment to change</p>
@@ -10,7 +18,10 @@
     <blockquote>I admit I am addicted to the false sense of power and security I attribute to my weapon. I can see that it robs me of courage, trust, and integrity, fueling   compulsive fear and the false security of lethal force.  Its power robs me of my power. Today, I choose life, mediation, and recovery over chronic paranoia.”</blockquote>
     <p class="mantra-signoff">Clarity. Community. A better way forward.</p>
   </div>
+
 </section>
+    <DataRow {stats} />
+    </div>
 
 <style>
   .mantra { position: relative; overflow: hidden; background: var(--cream); text-align: center; }

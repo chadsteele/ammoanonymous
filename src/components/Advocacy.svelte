@@ -36,7 +36,6 @@
   .signup h3 { margin-bottom: 12px; font-size: 27px; }
   .signup p { color: #687479; font-size: 13px; line-height: 1.7; }
   .signup .button { width: 100%; margin-top: 12px; }
-  .signup .form-note { margin: 13px 0 0; font-size: 11px; }
   @media (max-width: 1050px) {
     .advocacy-grid { gap: 5%; }
   }

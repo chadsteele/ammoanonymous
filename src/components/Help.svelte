@@ -75,12 +75,10 @@
   .locator > p { color: #becacc; font-size: 13px; line-height: 1.65; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 23px; }
   .locator .button { width: 100%; margin-top: 14px; }
-  .locator .locator-note { margin: 15px 0 0; color: #c4d0d0; font-size: 12px; }
   .chapter-start { display: grid; grid-template-columns: 1fr 1fr; gap: 11%; align-items: start; margin-top: 70px; padding-top: 70px; border-top: 1px solid rgba(255,255,255,.16); }
   .chapter-start h3 { margin-bottom: 16px; font-size: 32px; }
   .chapter-start > div > p:not(.eyebrow) { color: #becacc; font-size: 14px; line-height: 1.7; }
   .chapter-start .field-row:first-of-type { margin-top: 0; }
-  .locator .chapter-note { margin: 15px 0 0; color: #c4d0d0; font-size: 12px; }
   @media (max-width: 1050px) {
     .help-grid, .chapter-start { gap: 5%; }
   }
