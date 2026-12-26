@@ -5,12 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111d27">
     <meta name="description" content="An independent educational organization for clarity, community, and responsible choices.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ammoanonymous.org/">
+    <meta property="og:title" content="Courage doesn't Carry | AmmoAnonymous">
+    <meta property="og:description" content="An independent educational organization for clarity, community, and responsible choices.">
+    <meta property="og:image" content="https://ammoanonymous.org/ogimg.jpeg">
+    <meta property="og:image:alt" content="Ammo Anonymous">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Courage doesn't Carry | AmmoAnonymous">
+    <meta name="twitter:description" content="An independent educational organization for clarity, community, and responsible choices.">
+    <meta name="twitter:image" content="https://ammoanonymous.org/ogimg.jpeg">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <title>Courage doesn't Carry | AmmoAnonymous</title>
   </head>
   <body>
     <form name="interest" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="interest">
       <input name="email" type="email">
+      <input name="bot-field">
+    </form>
+    <form name="chapter-interest" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="chapter-interest">
+      <input name="state">
+      <input name="zip">
       <input name="bot-field">
     </form>
     <div id="app"></div>

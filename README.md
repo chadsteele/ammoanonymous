@@ -54,7 +54,7 @@ The wrapper takes the width available to it and its height from its content. The
 
 ## Deployment
 
-Netlify runs the build, publishes `dist`, and rewrites paths to the single-page app. Enable Netlify Forms in the site's settings to receive interest-form submissions. The chapter locator is a demonstration; it does not search for or collect locations.
+Netlify runs the build, publishes `dist`, and rewrites paths to the single-page app. Both interest forms use Netlify Forms, with form detection enabled and a site-wide email notification forwarding submissions to `zippyskippy+ammoanonymous@gmail.com`. Netlify scans each deploy for forms, so deploy after adding or changing form declarations. Chapter listings are not available yet; the chapter-interest form only collects state and ZIP code to express interest.
 
 ## Roadmap
 
