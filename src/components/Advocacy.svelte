@@ -16,6 +16,7 @@
       <p>Interested in updates about this organization? Add your email to express interest.</p>
       <form name="interest" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="interest">
+        <input type="hidden" name="subject" data-remove-prefix value="Ammo Anonymous: New updates signup">
         <p hidden><label>Leave this field empty <input name="bot-field"></label></p>
         <label for="email">Email address</label>
         <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>

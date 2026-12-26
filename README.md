@@ -42,6 +42,8 @@ npm run preview
 
 Netlify runs the build, publishes `dist`, and rewrites paths to the single-page app. The interest, chapter-interest, and chapter-start forms use Netlify Forms, with form detection enabled and a site-wide email notification forwarding submissions to email. Netlify scans each deploy for forms, so deploy after adding or changing form declarations. Chapter listings are not available yet; the chapter-interest form only collects state and ZIP code to express interest. The chapter-start form collects contact and location details as a request; it does not create a listing.
 
+Each form sets a branded, form-specific subject for notification emails. The sender and message layout remain Netlify's, and the message contains the submitted form fields. Subject values are duplicated in `index.html` for Netlify's build-time form detection and in the matching Svelte component for submissions; keep both in sync. Subjects set in the forms override subjects configured in Netlify's notification settings.
+
 ## Roadmap
 
 Ideas for future work:
