@@ -7,7 +7,7 @@
     <p class="eyebrow">A commitment to change</p>
     <h2 id="mantra-title">The Ammo Anonymous Mantra</h2>
     <div class="rule"></div>
-    <blockquote>“We admit we are powerless over compulsive fear and the false security of lethal force—and that our lives have become unmanageable. We choose life, mediation, and recovery over paranoia.”</blockquote>
+    <blockquote>I admit I am addicted to the false sense of power and security I attribute to my weapon. I can see that it robs me of courage, trust, and integrity, fueling   compulsive fear and the false security of lethal force.  Its power robs me of my power. Today, I choose life, mediation, and recovery over chronic paranoia.”</blockquote>
     <p class="mantra-signoff">Clarity. Community. A better way forward.</p>
   </div>
 </section>
